@@ -1,0 +1,102 @@
+/* Gift Voucher Desk widget — no external requests, inherits site fonts. */
+.gvd-widget {
+  --gvd-ink: #134e4a;
+  --gvd-accent: #0d9488;
+  --gvd-gold: #f59e0b;
+  --gvd-paper: #f0fdfa;
+  max-width: 44rem;
+  margin: 0 auto;
+  color: inherit;
+}
+.gvd-widget .gvd-honest {
+  border-left: 4px solid var(--gvd-gold);
+  padding: 0.5rem 0.75rem;
+  background: rgba(245, 158, 11, 0.08);
+}
+.gvd-form { display: grid; gap: 0.35rem; margin: 1rem 0; }
+.gvd-form label { font-weight: 600; margin-top: 0.6rem; }
+.gvd-form input,
+.gvd-form select,
+.gvd-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #9ca3af;
+  border-radius: 0.5rem;
+  font: inherit;
+  background: #fff;
+  color: #111827;
+}
+.gvd-form input:focus,
+.gvd-form select:focus,
+.gvd-form textarea:focus {
+  outline: 2px solid var(--gvd-accent);
+  outline-offset: 1px;
+}
+.gvd-errors { color: #b91c1c; white-space: pre-line; margin: 0.5rem 0 0; }
+.gvd-summary { white-space: pre-line; font-weight: 600; margin: 0.5rem 0 0; }
+.gvd-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.9rem; }
+.gvd-button {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gvd-ink);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.gvd-button:hover { background: var(--gvd-accent); }
+.gvd-button.gvd-disabled,
+.gvd-button:disabled { opacity: 0.45; pointer-events: none; }
+.gvd-preview {
+  position: relative;
+  margin: 1.25rem 0;
+  padding: 1.5rem 1.75rem;
+  border: 2px dashed var(--gvd-accent);
+  border-radius: 1rem;
+  background: linear-gradient(135deg, var(--gvd-paper), #fff);
+  color: var(--gvd-ink);
+  text-align: center;
+}
+.gvd-preview::before,
+.gvd-preview::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px dashed var(--gvd-accent);
+  transform: translateY(-50%);
+}
+.gvd-preview::before { left: -0.8rem; }
+.gvd-preview::after { right: -0.8rem; }
+.gvd-preview p { margin: 0.25rem 0; }
+.gvd-preview-business {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.gvd-preview-voucher { font-size: 1.5rem; font-weight: 700; }
+.gvd-preview-value { font-size: 2rem; font-weight: 800; color: var(--gvd-accent); }
+.gvd-preview-message { font-style: italic; }
+.gvd-preview-meta { font-size: 0.85rem; opacity: 0.8; }
+.gvd-terms { font-size: 0.9rem; opacity: 0.85; }
+
+@media print {
+  .gvd-widget .gvd-form,
+  .gvd-widget .gvd-honest,
+  .gvd-widget > h2,
+  .gvd-widget > p { display: none !important; }
+  .gvd-preview {
+    border-style: solid;
+    break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
