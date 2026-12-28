@@ -1,0 +1,96 @@
+{% set deliveryLabels = {email: 'Email to recipient', print: 'Print at home', collect: 'Collect in store'} %}
+<section class="gvd-widget" data-gvd-root
+         data-gvd-config="{{ config|json_encode|e('html_attr') }}">
+    <h2>{{ heading }}</h2>
+    <p>{{ intro }}</p>
+    <p class="gvd-honest">This form sends an order enquiry only — no payment is taken here
+        and no voucher code is generated. {{ config.businessName }} confirms payment and
+        issues your voucher code.</p>
+
+    <form class="gvd-form" data-gvd-form novalidate>
+        <label for="{{ idPrefix }}-voucher">Voucher</label>
+        <select id="{{ idPrefix }}-voucher" name="voucherId">
+            {% for voucher in config.vouchers %}
+                <option value="{{ voucher.id }}"{% if voucher.soldOut|default(false) %} disabled{% endif %}>
+                    {{ voucher.name }}
+                    {%- if voucher.price is not null %} — {{ config.currencySymbol }}{{ voucher.price|number_format(2) }}{% endif %}
+                    {%- if voucher.featured|default(false) %} ★{% endif %}
+                    {%- if voucher.soldOut|default(false) %} (sold out){% endif %}
+                </option>
+            {% endfor %}
+        </select>
+
+        <div data-gvd-amount-row hidden>
+            <label for="{{ idPrefix }}-amount">Amount ({{ config.currencySymbol }}{{ config.customAmount.min|number_format(2) }}–{{ config.currencySymbol }}{{ config.customAmount.max|number_format(2) }}, in steps of {{ config.currencySymbol }}{{ config.customAmount.step|number_format(2) }})</label>
+            <input id="{{ idPrefix }}-amount" name="amount" type="number"
+                   min="{{ config.customAmount.min }}" max="{{ config.customAmount.max }}"
+                   step="{{ config.customAmount.step }}" inputmode="decimal">
+        </div>
+
+        <label for="{{ idPrefix }}-quantity">Quantity</label>
+        <input id="{{ idPrefix }}-quantity" name="quantity" type="number"
+               min="1" max="{{ config.maxQuantity }}" step="1" value="1">
+
+        <label for="{{ idPrefix }}-recipient">Recipient name</label>
+        <input id="{{ idPrefix }}-recipient" name="recipientName" type="text" maxlength="80" autocomplete="off">
+
+        <label for="{{ idPrefix }}-sender">Your name</label>
+        <input id="{{ idPrefix }}-sender" name="senderName" type="text" maxlength="80" autocomplete="name">
+
+        {% if occasions %}
+            <label for="{{ idPrefix }}-occasion">Occasion</label>
+            <select id="{{ idPrefix }}-occasion" name="occasion">
+                <option value="">No occasion</option>
+                {% for occasion in occasions %}
+                    <option value="{{ occasion }}">{{ occasion }}</option>
+                {% endfor %}
+            </select>
+        {% endif %}
+
+        <label for="{{ idPrefix }}-message">Personal message</label>
+        <textarea id="{{ idPrefix }}-message" name="message" rows="3" maxlength="300"></textarea>
+
+        <label for="{{ idPrefix }}-delivery">Delivery</label>
+        <select id="{{ idPrefix }}-delivery" name="delivery">
+            {% for method in config.deliveryMethods %}
+                <option value="{{ method }}">{{ deliveryLabels[method] }}</option>
+            {% endfor %}
+        </select>
+
+        <div data-gvd-email-row hidden>
+            <label for="{{ idPrefix }}-recipient-email">Recipient email</label>
+            <input id="{{ idPrefix }}-recipient-email" name="recipientEmail" type="email" autocomplete="off">
+        </div>
+
+        <label for="{{ idPrefix }}-send-date">Send date</label>
+        <input id="{{ idPrefix }}-send-date" name="sendDate" type="date" value="{{ now|date('Y-m-d') }}">
+
+        <p class="gvd-errors" data-gvd-errors aria-live="polite"></p>
+        <p class="gvd-summary" data-gvd-summary aria-live="polite"></p>
+
+        <div class="gvd-actions">
+            {% if config.whatsappNumber %}
+                <a class="gvd-button" data-gvd-whatsapp target="_blank" rel="noopener">Send enquiry on WhatsApp</a>
+            {% endif %}
+            {% if config.contactEmail %}
+                <a class="gvd-button" data-gvd-email>Send enquiry by email</a>
+            {% endif %}
+            <button type="button" class="gvd-button" data-gvd-print>Print voucher preview</button>
+        </div>
+    </form>
+
+    <div class="gvd-preview" data-gvd-preview aria-label="Voucher preview">
+        <p class="gvd-preview-business" data-gvd-preview-business>{{ config.businessName }}</p>
+        <p class="gvd-preview-voucher" data-gvd-preview-voucher>Gift voucher</p>
+        <p class="gvd-preview-value" data-gvd-preview-value></p>
+        <p data-gvd-preview-recipient>For …</p>
+        <p data-gvd-preview-sender></p>
+        <p class="gvd-preview-message" data-gvd-preview-message></p>
+        <p class="gvd-preview-meta" data-gvd-preview-meta>Preview only — the voucher code is
+            issued by {{ config.businessName }} after payment is confirmed.</p>
+    </div>
+
+    {% if config.termsText %}
+        <p class="gvd-terms">{{ config.termsText }}</p>
+    {% endif %}
+</section>
